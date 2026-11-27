@@ -305,6 +305,7 @@ fi
 %config(noreplace) %attr(0644,fts3,root) %{_sysconfdir}/sysconfig/fts-optimizer
 %config(noreplace) %attr(0644,fts3,root) %{_sysconfdir}/sysconfig/fts-token
 %config(noreplace) %{_sysconfdir}/logrotate.d/fts-server
+%config(noreplace) %{_sysconfdir}/logrotate.d/ftstokenhousekeeperd
 %{_mandir}/man8/fts_qos.8.gz
 %{_mandir}/man8/fts_optimizer.8.gz
 %{_mandir}/man8/fts_token.8.gz

@@ -58,3 +58,7 @@ install(FILES scripts/ftstokenhousekeeperd
 
 install(FILES scripts/ftstokenhousekeeperd.ini
         DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/fts3)
+
+install(FILES scripts/ftstokenhousekeeperd.logrotate
+        DESTINATION ${CMAKE_INSTALL_SYSCONFDIR}/logrotate.d
+        RENAME ftstokenhousekeeperd)

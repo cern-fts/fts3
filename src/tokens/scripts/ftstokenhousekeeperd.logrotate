@@ -1,0 +1,8 @@
+/var/log/fts3/ftstokenhousekeeperd.log {
+    daily
+    ifempty
+    rotate 15
+    compress
+    delaycompress
+    missingok
+}
