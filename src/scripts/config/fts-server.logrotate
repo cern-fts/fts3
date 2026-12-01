@@ -5,6 +5,7 @@
 /var/log/fts3/fts3token.log {
     copytruncate
     daily
+    ifempty
     rotate 15
     compress
     missingok
