@@ -9,13 +9,13 @@
 %endif
 
 Name:       fts
-Version:    3.14.5
+Version:    3.14.6
 Release:    1%{?dist}
 Summary:    File Transfer Service V3
 License:    ASL 2.0
 URL:        https://fts.web.cern.ch/
-# git clone --depth=1 --branch v3.14.5 https://gitlab.cern.ch/fts/fts3.git fts-3.14.5
-# tar -vczf fts-3.14.5.tar.gz --exclude-vcs fts-3.14.5/
+# git clone --depth=1 --branch v3.14.6 https://gitlab.cern.ch/fts/fts3.git fts-3.14.6
+# tar -vczf fts-3.14.6.tar.gz --exclude-vcs fts-3.14.6/
 Source0: %{name}-%{version}.tar.gz
 
 BuildRequires:  gcc
@@ -354,6 +354,10 @@ fi
 %{_bindir}/fts-unit-tests
 
 %changelog
+* Mon Dec 14 2026 Mihai Patrascoiu <mihai.patrascoiu@cern.ch> - 3.14.6
+- Close XRootd transfer vulnerability (require Gfal2 v2.23.6 and XRootd v6)
+- Logrotate fixes, especially for the token-housekeeper
+
 * Tue Jul 28 2026 Mihai Patrascoiu <mihai.patrascoiu@cern.ch> - 3.14.5
 - Improvements to Heartbeat, MessageProcessing and Token services
 - Retry stalled transfers detected by the Canceler service
