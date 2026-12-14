@@ -60,13 +60,17 @@ static void signalCallback(int signum, void *udata)
 }
 
 /// Remove some environment variables that may interfere
-/// set   XrdSecGSIDELEGPROXY=1  as a workaround for FTS-1354
+/// Set XrdSecGSIDELEGPROXY=1 (FTS-1354)
+/// Set XRD_RESTRICTEDMODE (FTS-2687)
 void clearEnvironment()
 {
     unsetenv("X509_USER_CERT");
     unsetenv("X509_USER_KEY");
     unsetenv("X509_USER_PROXY");
+    // Ensure the XRootd connection allows for certificate delegation
     setenv("XrdSecGSIDELEGPROXY", "1", 1);
+    // Prevent XRootd transfer redirects involving local files
+    setenv("XRD_RESTRICTEDMODE", "1", 1);
 }
 
 

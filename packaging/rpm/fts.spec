@@ -9,13 +9,13 @@
 %endif
 
 Name:       fts
-Version:    3.14.5
+Version:    3.14.6
 Release:    1%{?dist}
 Summary:    File Transfer Service V3
 License:    ASL 2.0
 URL:        https://fts.web.cern.ch/
-# git clone --depth=1 --branch v3.14.5 https://gitlab.cern.ch/fts/fts3.git fts-3.14.5
-# tar -vczf fts-3.14.5.tar.gz --exclude-vcs fts-3.14.5/
+# git clone --depth=1 --branch v3.14.6 https://gitlab.cern.ch/fts/fts3.git fts-3.14.6
+# tar -vczf fts-3.14.6.tar.gz --exclude-vcs fts-3.14.6/
 Source0: %{name}-%{version}.tar.gz
 
 BuildRequires:  gcc
@@ -26,7 +26,7 @@ BuildRequires:  cmake3
 BuildRequires:  libdirq-devel
 BuildRequires:  doxygen
 BuildRequires:  libuuid-devel
-BuildRequires:  gfal2-devel >= 2.23.4
+BuildRequires:  gfal2-devel >= 2.23.6
 BuildRequires:  glib2-devel
 BuildRequires:  globus-gsi-credential-devel
 BuildRequires:  gridsite-devel
@@ -59,9 +59,9 @@ This package contains development files
 Summary: File Transfer Service version 3 server
 
 Requires: fts-libs%{?_isa} = %{version}-%{release}
-Requires: gfal2%{?_isa} >= 2.23.4
-Requires: gfal2-plugin-http%{?_isa} >= 2.23.4
-Requires: gfal2-plugin-srm%{?_isa} >= 2.23.4
+Requires: gfal2%{?_isa} >= 2.23.6
+Requires: gfal2-plugin-http%{?_isa} >= 2.23.6
+Requires: gfal2-plugin-srm%{?_isa} >= 2.23.6
 #Requires: gfal2-plugin-xrootd
 Requires: gridsite >= 1.7.25
 Requires: jsoncpp
@@ -144,7 +144,7 @@ Summary:    FTS unit tests
 Group:      Development/Tools
 
 Requires:   fts-libs%{?_isa} = %{version}-%{release}
-Requires:   gfal2-plugin-mock%{?_isa} >= 2.23.4
+Requires:   gfal2-plugin-mock%{?_isa} >= 2.23.6
 
 %description tests
 Testing binaries for the FTS Server and related components.
@@ -305,6 +305,7 @@ fi
 %config(noreplace) %attr(0644,fts3,root) %{_sysconfdir}/sysconfig/fts-optimizer
 %config(noreplace) %attr(0644,fts3,root) %{_sysconfdir}/sysconfig/fts-token
 %config(noreplace) %{_sysconfdir}/logrotate.d/fts-server
+%config(noreplace) %{_sysconfdir}/logrotate.d/ftstokenhousekeeperd
 %{_mandir}/man8/fts_qos.8.gz
 %{_mandir}/man8/fts_optimizer.8.gz
 %{_mandir}/man8/fts_token.8.gz
@@ -353,6 +354,10 @@ fi
 %{_bindir}/fts-unit-tests
 
 %changelog
+* Mon Dec 14 2026 Mihai Patrascoiu <mihai.patrascoiu@cern.ch> - 3.14.6
+- Close XRootd transfer vulnerability (require Gfal2 v2.23.6 and XRootd v6)
+- Logrotate fixes, especially for the token-housekeeper
+
 * Tue Jul 28 2026 Mihai Patrascoiu <mihai.patrascoiu@cern.ch> - 3.14.5
 - Improvements to Heartbeat, MessageProcessing and Token services
 - Retry stalled transfers detected by the Canceler service
